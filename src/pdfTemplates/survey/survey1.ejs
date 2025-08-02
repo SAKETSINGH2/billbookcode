@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Survey List - Home Shifting Mart</title>
+    <style>
+      @media print {
+        body {
+          -webkit-print-color-adjust: exact !important;
+          color-adjust: exact !important;
+        }
+      }
+
+      @page {
+        margin: 0.2in;
+        size: A4;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        line-height: 1.2;
+        background: white;
+        position: relative;
+      }
+
+      .watermark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-20deg);
+        font-size: 180px;
+        color: rgba(173, 216, 230, 0.08);
+        font-weight: bold;
+        z-index: 1;
+        pointer-events: none;
+        font-family: Arial, sans-serif;
+      }
+
+      .main-container {
+        position: relative;
+        z-index: 2;
+        background: white;
+      }
+
+      /* Header Section */
+      .header-section {
+        display: flex;
+        height: 80px;
+      }
+
+      .orange-section {
+        background: #ff8c00;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        color: white;
+        width: 100%;
+        z-index: -10;
+        position: absolute;
+      }
+
+      .logo-box {
+        width: 45px;
+        height: 45px;
+        background: white;
+        border: 3px solid #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+      }
+
+      .logo-h {
+        color: #dc143c;
+        font-weight: bold;
+        font-size: 24px;
+      }
+
+      .survey-info {
+        font-size: 11px;
+        line-height: 1.3;
+      }
+
+      .black-section {
+        height: 130px;
+        background: #000;
+        width: 300px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 15px 25px;
+        border-radius: 0 0 0 120px;
+        z-index: 3;
+        right: -1230px;
+        position: relative;
+      }
+
+      /* .black-section {
+        height: 150px;
+        background: #000;
+        width: 320px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 25px 30px;
+        border-radius: 0 0 0 120px;
+        transform: translateY(15px); 
+        z-index: 3;
+        position: relative;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      } */
+
+      .survey-title {
+        text-align: right;
+      }
+
+      .survey-list-text {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 3px;
+      }
+
+      .survey-date {
+        font-size: 12px;
+      }
+
+      /* Company Info */
+      .company-info {
+        padding: 12px 15px 8px 15px;
+      }
+
+      .company-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 6px;
+      }
+
+      .address-line {
+        font-size: 10px;
+        margin-bottom: 6px;
+      }
+
+      .contact-info {
+        font-size: 10px;
+        display: flex;
+        gap: 25px;
+      }
+
+      /* Section Header */
+      .section-header {
+        background: #ff8c00;
+        color: white;
+        padding: 8px 15px;
+        font-weight: bold;
+        font-size: 12px;
+      }
+
+      /* Customer Details */
+      .customer-details {
+        background: #f5f5f5;
+        padding: 10px 15px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        font-size: 10px;
+      }
+
+      .detail-row {
+        display: flex;
+        margin-bottom: 6px;
+      }
+
+      .detail-label {
+        font-weight: bold;
+        width: 110px;
+        flex-shrink: 0;
+      }
+
+      .detail-value {
+        flex: 1;
+      }
+
+      /* Table */
+      .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+        margin: 0 15px;
+        width: calc(100% - 30px);
+      }
+
+      .items-table th,
+      .items-table td {
+        border: 1px solid #000;
+        padding: 6px 8px;
+        text-align: left;
+      }
+
+      .items-table th {
+        background: #ff8c00;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        font-size: 11px;
+      }
+
+      .items-table td {
+        height: 28px;
+        vertical-align: middle;
+      }
+
+      .sr-no-col {
+        width: 8%;
+        text-align: center;
+      }
+      .description-col {
+        width: 42%;
+      }
+      .box-no-col {
+        width: 10%;
+        text-align: center;
+      }
+      .quantity-col {
+        width: 12%;
+        text-align: center;
+      }
+      .value-col {
+        width: 15%;
+        text-align: center;
+      }
+      .remark-col {
+        width: 13%;
+      }
+
+      .total-row {
+        background: #ff8c00;
+        color: white;
+        font-weight: bold;
+      }
+
+      .total-row td {
+        text-align: center;
+      }
+
+      /* Alternating row colors */
+      .items-table tbody tr:nth-child(odd) {
+        background: white;
+      }
+
+      .items-table tbody tr:nth-child(even) {
+        background: #f8f8f8;
+      }
+
+      /* Signature Section */
+      .signature-section {
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .agreement-text {
+        font-size: 9px;
+        margin-bottom: 60px;
+      }
+
+      .signature-area {
+        text-align: right;
+      }
+
+      .company-signature {
+        font-size: 10px;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      .signature-line {
+        width: 130px;
+        height: 50px;
+        border-bottom: 2px solid #4169e1;
+        position: relative;
+        margin: 0 0 8px auto;
+      }
+
+      .signature-mark {
+        position: absolute;
+        right: 15px;
+        bottom: -5px;
+        color: #4169e1;
+        font-size: 28px;
+        font-weight: bold;
+        transform: rotate(15deg);
+      }
+
+      .auth-signature {
+        font-size: 9px;
+      }
+
+      /* Terms Box */
+      .terms-box {
+        background: #ff8c00;
+        color: white;
+        padding: 8px 15px;
+        margin: 0 15px 10px 15px;
+        text-align: center;
+        font-size: 9px;
+        line-height: 1.3;
+      }
+
+      /* Footer */
+      .footer-section {
+        padding: 0 15px 10px 15px;
+        font-size: 9px;
+      }
+
+      .note-text {
+        margin-bottom: 8px;
+        line-height: 1.3;
+      }
+
+      .green-message {
+        background: #ff8c00;
+        color: white;
+        padding: 6px 10px;
+        text-align: center;
+        font-size: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Watermark -->
+    <div class="watermark">HSM</div>
+
+    <div class="main-container">
+      <!-- Header Section -->
+      <div class="header-section">
+        <div class="orange-section">
+          <div class="logo-box">
+            <div class="logo-h">H</div>
+          </div>
+          <div class="survey-info">
+            <div>Survey No.: 1578</div>
+            <div>GST NO. 07AAGCH2523NIZG</div>
+          </div>
+        </div>
+        <div class="black-section">
+          <div class="survey-title">
+            <div class="survey-list-text">SURVEY LIST</div>
+            <div class="survey-date">01/08/2025</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company Info -->
+      <div class="company-info">
+        <div class="company-name">HOME SHIFTING MART PVT LTD</div>
+        <div class="address-line">
+          <strong>Address:</strong> S-30 A 2nd floor Sunder block Shakarpur, New
+          Delhi, Delhi 110092
+        </div>
+        <div class="contact-info">
+          <span>📞 +917836967003</span>
+          <span>✉️ service@homeshiftingmart.com</span>
+          <span>🌐 homeShiftingMart.com</span>
+        </div>
+      </div>
+
+      <!-- Section Header -->
+      <div class="section-header">Moving Items / Particulars Details</div>
+
+      <!-- Customer Details -->
+      <div class="customer-details">
+        <div>
+          <div class="detail-row">
+            <span class="detail-label">Name</span>
+            <span class="detail-value">Anil</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Move From</span>
+            <span class="detail-value">Delhi</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Vehicle Number</span>
+            <span class="detail-value"></span>
+          </div>
+        </div>
+        <div>
+          <div class="detail-row">
+            <span class="detail-label">Mobile Number</span>
+            <span class="detail-value">+91 8796466494</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Move To</span>
+            <span class="detail-value">Kolkata</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Items Table -->
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th class="sr-no-col">Sr No</th>
+            <th class="description-col">Goods Description</th>
+            <th class="box-no-col">Box No</th>
+            <th class="quantity-col">Quantity</th>
+            <th class="value-col">Value INR</th>
+            <th class="remark-col">Remark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="sr-no-col">1</td>
+            <td class="description-col">Trolley Bag</td>
+            <td class="box-no-col"></td>
+            <td class="quantity-col">4</td>
+            <td class="value-col">0</td>
+            <td class="remark-col"></td>
+          </tr>
+          <tr>
+            <td class="sr-no-col">2</td>
+            <td class="description-col">Sofa Seater</td>
+            <td class="box-no-col"></td>
+            <td class="quantity-col">5</td>
+            <td class="value-col">0</td>
+            <td class="remark-col"></td>
+          </tr>
+          <tr>
+            <td class="sr-no-col">3</td>
+            <td class="description-col">Chair</td>
+            <td class="box-no-col"></td>
+            <td class="quantity-col">5</td>
+            <td class="value-col">0</td>
+            <td class="remark-col"></td>
+          </tr>
+          <tr>
+            <td class="sr-no-col">4</td>
+            <td class="description-col">D-Bed</td>
+            <td class="box-no-col"></td>
+            <td class="quantity-col">3</td>
+            <td class="value-col">0</td>
+            <td class="remark-col"></td>
+          </tr>
+          <tr>
+            <td class="sr-no-col">5</td>
+            <td class="description-col">Carton Box</td>
+            <td class="box-no-col"></td>
+            <td class="quantity-col">4</td>
+            <td class="value-col">0</td>
+            <td class="remark-col"></td>
+          </tr>
+          <tr>
+            <td class="sr-no-col">6</td>
+            <td class="description-col">Kitchen Item carton Box</td>
+            <td class="box-no-col"></td>
+            <td class="quantity-col">6</td>
+            <td class="value-col">0</td>
+            <td class="remark-col"></td>
+          </tr>
+          <tr>
+            <td class="sr-no-col">7</td>
+            <td class="description-col">Dining Table</td>
+            <td class="box-no-col"></td>
+            <td class="quantity-col">6</td>
+            <td class="value-col">0</td>
+            <td class="remark-col"></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="3">Total</td>
+            <td>33</td>
+            <td>0</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Signature Section -->
+      <div class="signature-section">
+        <div class="agreement-text">
+          I Agree with the terms and conditions as Overleaf Signature Receivers
+        </div>
+        <div class="signature-area">
+          <div class="company-signature">HOME SHIFTING MART PVT LTD</div>
+          <div class="signature-line">
+            <div class="signature-mark">✓</div>
+          </div>
+          <div class="auth-signature">Authorized Signature</div>
+        </div>
+      </div>
+
+      <!-- Terms Box -->
+      <div class="terms-box">
+        We have checked all items listed and numbered 1-7 inclusive with a total
+        number of 33 and acknowledge that this is a true and complete listing of
+        the goods presented and the condition of the goods is subject to true
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-section">
+        <div class="note-text">
+          <strong>Note:</strong> Pleas keep your cash/jewellery and anyway in
+          your Custody/Lock .Carrying Liquor Gas cylinder , Acid of any type of
+          liquids,(like Ghee, Tin,Oil etc.) is totally prohibited.
+        </div>
+        <div class="green-message">
+          This is a computer generated document signature not required SAVE
+          PAPER SAVE TREES! BE DIGITAL - GO GREEN
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

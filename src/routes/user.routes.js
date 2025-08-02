@@ -236,6 +236,6 @@ router.post("/find-user", findUser);
 router.post("/delete-user/:id", deleteUser);
 
 // PDF Routes
-router.post("/pdf/:service/:design", createPdf);
+router.get("/pdf/:service/:design", createPdf);
 
 module.exports = router;
